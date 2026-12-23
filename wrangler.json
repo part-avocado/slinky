@@ -19,4 +19,11 @@
         {"name": "ATTEMPTS", "namespace_id": "7541", "simple": {"limit": 10, "period": 60}
         }
     ],
+
+    "vars": {
+        "CONAME": "PSK",
+        "COURL": "https://psk.jp.net",
+        "COED": "partavocado.cc",
+        "LOEN": "*"
+    }
 }

@@ -1,10 +1,10 @@
-# Slinky
+# SLinky (Short LINKY)
 > [!Note]
 > OwO wots this? This is basically a remake of the heavily vibe-glopped but pretty good [botnick/shortlink](https://github.com/botnick/shortlink) URL shortener for Cloudflare Workers. 
 
 ## Featureset:
-- [ ] Deployable to Cloudflare Workers!
-- [ ] Uses KV databases to store values quickly and efficiently
+- [x] Deployable to Cloudflare Workers!
+- [x] Uses KV databases to store values quickly and efficiently
 - [ ] A visually appealing and useful dashboard powered by Clerk (auth)
 - [ ] CF Turnstile bot prevention
 - [ ] cool load animation
