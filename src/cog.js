@@ -1,4 +1,17 @@
-export const vDomain = (env) => list(env.COED)
+const list = (value) => (value ?? "").split(",").map((s) => s.trim().toLowerCase().replace(/^[@.]/, "").filter(Boolean));
 
+export const vDomain = (env) => list(env.COED)
+export const ldomain = (env) => list(env.LOEN)
+
+// allows wildcard for linkable domains
+export const ad = (env) => ldomain(env).includes("*");
+
+export function isVURL(env, url){
+    const {prot, hn} = new Url(url);
+    // ensure that this redirected URL uses https, and is allowed
+    return prot === "https:" && ad(env) || ldomain(env).some((domain) => hn === domain || hn.endsWith(`.${domain}`))
+}
+
+// checks if email is valid
 export const isValid = (env, email) => 
     vDomain(env).includes(email.slice(email.indexOf("@") +1).toLowerCase());
