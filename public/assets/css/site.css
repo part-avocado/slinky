@@ -1,0 +1,6 @@
+body {
+    max-width: 60em;
+    margin: auto;
+    padding: 1em;
+    overflow-wrap: break-word;
+}

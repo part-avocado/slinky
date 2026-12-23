@@ -3,7 +3,7 @@
     "name": "slinky",
     "main": "src/index.js",
     "observability": {"enabled": true},
-    "compatibility_date": "12-01-2026",
+    "compatibility_date": "2026-04-22",
     "assets": {
         "directory": "./public",
         "binding": "assets"
