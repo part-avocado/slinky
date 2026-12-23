@@ -1,11 +1,18 @@
 {
     "name": "slinky",
-    "private": true,
+    "version": "0.0.1",
+    "description": "short linking service written for Cloudflare workers",
+    "private": "true",
     "type": "module",
-    "scripts": {},
+    "license": "MIT",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "deploy": "wrangler deploy"
+    },
     "dependencies": {
-        "@clerk/backend": "^3.30.0",
-        "@clerk/react": "^6.18.9",
-        "react": "^19.3.1"
+        "@clerk/backend": "^3.41.0",
+        "hono": "^5.0.5"
     }
 }
