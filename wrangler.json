@@ -1,3 +1,22 @@
 {
-    
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "slinky",
+    "main": "src/index.js",
+    "observability": {"enabled": true},
+    "compatibility_date": "12-01-2026",
+    "assets": {
+        "directory": "./public",
+        "binding": "assets"
+    },
+
+    "kv_namespaces": [{
+        "binding": "slinky-links"
+    }],
+
+    "analytics_engine_datasets": [{"binding": "slinky-clicks-remote", "dataset": "slinky_clicks"}],
+
+    "ratelimits": [
+        {"name": "ATTEMPTS", "namespace_id": "7541", "simple": {"limit": 10, "period": 60}
+        }
+    ],
 }
