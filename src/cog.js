@@ -1,6 +1,8 @@
-const list = (value) => (value ?? "").split(",").map((s) => s.trim().toLowerCase().replace(/^[@.]/, "").filter(Boolean));
+const list = (value) => (value ?? "").split(",").map((s) => s.trim().toLowerCase().replace(/^[@.]/, "")).filter(Boolean);
 
 export const vDomain = (env) => list(env.COED)
+export const curls = (env) => list(env.COURL)
+export const coname = (env) => list(env.CONAME)
 export const ldomain = (env) => list(env.LOEN)
 
 // allows wildcard for linkable domains
