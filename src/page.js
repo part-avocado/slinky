@@ -5,7 +5,7 @@ export function home(c){
     const host = new URL(c.req.url).host;
     const name = coname(c.env);
     return respond(c, 200, name, html`
-        <h1>${host} is an official domain of ${name}</h1>
+        <h1>${host} is managed by ${name}</h1>
         <p>To view the official page, click <a href="https://partavocado.cc/">here</a>.</p>
         `)
 }

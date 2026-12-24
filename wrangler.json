@@ -21,7 +21,7 @@
     ],
 
     "vars": {
-        "CONAME": "PSK North America",
+        "CONAME": "PSK P1",
         "COURL": "https://psk.jp.net",
         "COED": "partavocado.cc",
         "LOEN": "*"

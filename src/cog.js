@@ -9,7 +9,7 @@ export const ldomain = (env) => list(env.LOEN)
 export const ad = (env) => ldomain(env).includes("*");
 
 export function isVURL(env, url){
-    const {prot, hn} = new Url(url);
+    const {prot, hn} = new URL(url);
     // ensure that this redirected URL uses https, and is allowed
     return prot === "https:" && ad(env) || ldomain(env).some((domain) => hn === domain || hn.endsWith(`.${domain}`))
 }
