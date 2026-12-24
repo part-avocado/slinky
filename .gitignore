@@ -142,4 +142,4 @@ tools/gotestsum.exe.hash
 !tsc/testdata/submoduleTriaged.txt
 
 # wrangler
-/.wrangler
+/.wrangler.wrangler/
