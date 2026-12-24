@@ -16,3 +16,13 @@
 - [ ] bulk importa
 - [ ] send visitors from specific countries (ISO-3166) to different URLs; matched at the edge from request.cf.country, ahead of the per-OS targets. No extra service, no cost. (from https://github.com/botnick/shortlink)
 - [ ] Cloudflare Analytics
+
+## AI Usage Declaration
+Some AI was used in the following files either for very repetitive or menial tasks. They are indicated by
+```js
+// begin AI usage section //
+// end AI usage section //
+```
+or something similar.
+
+- [src/agents.js](src/agents.js)
