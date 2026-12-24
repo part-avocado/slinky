@@ -20,7 +20,6 @@ const messages = {
 }
 
 export function respond(c, status, title, content, turnstile = false) {
-    const h = coname(c.env)
     const cf = "https://challenges.cloudflare.com";
     c.header("Security-Content-Policy",
         `default-src 'none'; script-src 'self' ${cf}; frame-src ${cf}; connect-src 'self'; ` + `style-src 'self' 'unsafe-inline'; img-src data:; ` +
@@ -34,7 +33,7 @@ export function respond(c, status, title, content, turnstile = false) {
         <head>
             <meta charset=utf-8>
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>${title} | ${h}</title>
+            <title>${title}</title>
             <link rel="icon" href="/favicon.png">
             <link rel="stylesheet" href="/assets/css/site.css">
             ${turnstile
