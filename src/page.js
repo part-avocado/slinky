@@ -19,6 +19,28 @@ const messages = {
     error: [500, "500 Internal Server Error", "Something went wrong on our end. Please try again later."]
 }
 
+export function gatedpage(c, {password, sitekey, error, status}) {
+    const title = password ? "This page is password-protected." : "This page uses Cloudflare Turnstile to prevent spam."
+    return respond(c, status, title, html`
+        <h1>${title}</h1>
+        <form method="post" id="gate" ${password ? "" : html`data-auto`}>
+            ${error ? html`<p class="error" role="alert">${error}</p>`: ""}
+            ${password
+                ? html`<label for="password">Password:</label>
+                    <input id="password" name="password" type="password" required autofocus
+                        autocomplete="off" maxlength="128">`
+                : html`<p>You will be redirected automatically. This ususally takes a second.</p>`
+            }
+            ${sitekey
+                ? html`<div class="cf-turnstile" data-sitekey="${sitekey}" data-callback="onTurnstilePass"></div>
+                    <noscript><p class="error">Cloudflare Turnstile requires JavaScript to be enabled. Please enable JavaScript, then retry.</p></noscript>`
+                : ""
+            }
+            <p><button>Go to link</button></p>
+            </form>
+        `, sitekey)
+}
+
 export function respond(c, status, title, content, turnstile = false) {
     const cf = "https://challenges.cloudflare.com";
     c.header("Security-Content-Policy",

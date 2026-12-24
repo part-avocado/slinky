@@ -4,3 +4,16 @@ body {
     padding: 1em;
     overflow-wrap: break-word;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+label {
+    display: block;
+}
+
+input:not([type]), textarea {
+    box-sizing: border-box;
+    width: 100%;
+}

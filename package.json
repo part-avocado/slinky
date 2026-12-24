@@ -1,32 +1,38 @@
 {
-    "name": "slinky",
-    "version": "0.1.0",
-    "description": "short linking service written for Cloudflare workers",
-    "private": "true",
-    "type": "module",
-    "license": "MIT",
-    "engines": {
-        "node": ">=22"
-    },
-    "scripts": {
-        "deploy": "wrangler deploy",
-        "dev": "wrangler dev"
-    },
-    "dependencies": {
-        "@clerk/backend": "^3.41.0",
-        "hono": "^5.0.5",
-        "wrangler": "^4.177.0"
-    },
-    "allowScripts": {
-        "esbuild@0.28.2": true,
-        "fsevents@2.3.3": true,
-        "workerd@1.20261217.1": true
-    },
-    "devDependencies": {
-        "@eslint/css": "^2.0.1",
-        "@eslint/js": "^10.0.1",
-        "@eslint/json": "^2.1.2",
-        "eslint": "^10.17.0",
-        "globals": "^17.15.1"
-    }
+  "name": "slinky",
+  "version": "0.1.0",
+  "description": "short linking service written for Cloudflare workers",
+  "private": "true",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "build": "cf build",
+    "cf-typegen": "cf workers types"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.41.0",
+    "hono": "^5.0.5",
+    "wrangler": "^4.177.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "workerd@1.20261217.1": true
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@eslint/css": "^2.0.1",
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.2",
+    "cf": "^1.4.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.0.0"
+  }
 }
