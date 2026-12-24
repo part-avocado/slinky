@@ -1,4 +1,4 @@
-const list = (value) => (value ?? "").split(",").map((s) => s.trim().toLowerCase().replace(/^[@.]/, "")).filter(Boolean);
+const list = (value) => (value ?? "").split(",").map((s) => s.trim().replace(/^[@.]/, "")).filter(Boolean);
 
 export const vDomain = (env) => list(env.COED)
 export const curls = (env) => list(env.COURL)
