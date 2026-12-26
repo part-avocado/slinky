@@ -27,6 +27,7 @@ Some AI was used in the following files either for very repetitive or menial tas
 or something similar.
 
 - [src/agents.js](src/agents.js)
+- [public/assets/js/countries.js](public/assets/js/countries.js)
 
 
 ## hey what the heck! why is there sudden loss of all progress?

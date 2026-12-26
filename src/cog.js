@@ -14,6 +14,6 @@ export function isVURL(env, url){
     return prot === "https:" && ad(env) || ldomain(env).some((domain) => hn === domain || hn.endsWith(`.${domain}`))
 }
 
-// checks if email is valid
-export const isValid = (env, email) => 
+// checks if email is authorised to perform this 
+export const isAuth = (env, email) => 
     vDomain(env).includes(email.slice(email.indexOf("@") +1).toLowerCase());

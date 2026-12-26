@@ -42,31 +42,47 @@ export function gatedpage(c, {password, sitekey, error, status}) {
 }
 
 export function respond(c, status, title, content, turnstile = false) {
-    const cf = "https://challenges.cloudflare.com";
-    c.header("Security-Content-Policy",
-        `default-src 'none'; script-src 'self' ${cf}; frame-src ${cf}; connect-src 'self'; ` + `style-src 'self' 'unsafe-inline'; img-src data:; ` +
-        `base-uri 'none'; frame-ancestors 'none'`
+    const TS = "https://challenges.cloudflare.com"
+    const home = curls(c.env)
+    c.header("Content-Security-Policy", `
+        default-src 'none'; 
+        script-src 'self' ${TS};
+        frame-src ${TS};
+        connect-src 'self';
+        style-src 'self' 'unsafe-inline';
+        img-src data:;
+        base-url 'none';
+        frame-ancestors 'none'`
     );
-    c.header("X-Content-Type-Options", "nosniff")
+    c.header("X-Content-Type-Options", "nosniff");
     c.header("X-Robots-Tag", "noindex")
     c.header("Cache-Control", "nostore")
-    return c.html(html`<!DOCTYPE html>
-        <html lang=en>
+    return c.html(html`
+        <!DOCTYPE html>
+        <html lang="en">
         <head>
-            <meta charset=utf-8>
+            <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>${title}</title>
             <link rel="icon" href="/favicon.png">
             <link rel="stylesheet" href="/assets/css/site.css">
             ${turnstile
                 ? html`<script src="/assets/js/gate.js"></script>
-                <script src="${cf}/turnstile/v0/api.js" async defer></script>` : ""}
+                <script src="${turnstile}/turnstile/v0/api.js" async defer></script>`
+                : ""
+            }
         </head>
         <body>
             <main>${content}</main>
-            ${home ? html`<hr><p>go to <a href="${home}">home page</a></p>` : ""}
+            ${home 
+                ? html`
+                <hr><p>Go to <a href="${home}">home page</a></p>`
+                : "" 
+            }
+        
         </body>
-        </html>`, status)
+        </html>
+        `, status)
 }
 
 export function msgPg(c, kind){
